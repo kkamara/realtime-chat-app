@@ -58,36 +58,36 @@
 
   <h2>Room Name: {{room_details.name}}</h2>
 
-  <div id="display">
-
-  <div class="container darker">
-    <b>Tom</b><p>Hello Everyone, How Are You Guys Doing?</p>
-    <span class="time-left">20th, April 2021</span>
-  </div>
-
-  </div>
+  <div id="display"></div>
 
   <script>
-    // $(document).ready(function(){
-    //   setInterval(function(){
-    //     $.ajax({
-    //       type: 'GET',
-    //       url : "/getMessages/{{room_name}}/",
-    //       success: function(response){
-    //         console.log(response);
-    //         $("#display").empty();
-    //         for (var key in response.messages)
-    //         {
-    //           var temp="<div class='container darker'><b>"+response.messages[key].user+"</b><p>"+response.messages[key].value+"</p><span class='time-left'>"+response.messages[key].date+"</span></div>";
-    //           $("#display").append(temp);
-    //         }
-    //       },
-    //       error: function(response){
-    //         alert('An error occured')
-    //       }
-    //     });
-    //   },1000);
-    // })
+    $(document).ready(function(){
+      setInterval(function(){
+        $.ajax({
+          type: 'GET',
+          url : "/getMessages/{{room_details.name}}/",
+          success: function(response){
+            $("#display").empty();
+            if (0 < response.messages.length) {
+              for (const message of response.messages)
+              {
+                const temp="<div class='container darker'><b>"+message.username+"</b><p>"+message.value+"</p><span class='time-left'>"+message.dateTime+"</span></div>";
+                $("#display").append(temp);
+              }
+            } else {
+              $("#display").append("<div class='container darker'><p>No messages yet.</p></div>");
+            }
+          },
+          error: function(response){
+            if (response.responseJSON?.error) {
+              alert(`Error from server: ${response.responseJSON.error}`);
+            } else {
+              alert('Error getting messages.')
+            }
+          }
+        });
+      },1000);
+    })
   </script>
 
 
@@ -147,10 +147,11 @@
           message:$('#message').val(),
           csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
         },
-        success: function(data){
-          console.log(data)
-          if (data.message) {
-            alert(data.message)
+        error: function(response){
+          if (response.responseJSON?.error) {
+            alert(`Error from server: ${response.responseJSON.error}`);
+          } else {
+            alert('Error sending message.')
           }
         }
       });

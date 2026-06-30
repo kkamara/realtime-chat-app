@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/kkamara/useful/refs/heads/main/realtime-chat-app.png" alt="realtime-chat-app.png" width="450px"/>
+
 # realtime-chat-app
 
 This repository follows Tomi Tokko's course Python Backend Web Development Course at https://www.youtube.com/watch?v=jBzwzrDvZ18 .
@@ -19,7 +21,6 @@ This repository follows Tomi Tokko's course Python Backend Web Development Cours
 ## Installation
 
 ```bash
-cp .env.example .env
 pip install virtualenv && \
   virtualenv env && \
   source env/bin/activate
